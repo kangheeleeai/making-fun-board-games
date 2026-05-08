@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Making Fun Board Games</title>
+    <meta name="description" content="We make fun board games." />
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #faf6ef;
+        --fg: #1d1d1f;
+        --accent: #c0392b;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #15161a;
+          --fg: #f4f4f4;
+          --accent: #ff7a6c;
+        }
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+      }
+      main {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+        text-align: center;
+      }
+      h1 {
+        font-size: clamp(2rem, 6vw, 4rem);
+        margin: 0 0 0.5rem;
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 0.25rem 0;
+        opacity: 0.85;
+      }
+      .accent {
+        color: var(--accent);
+      }
+      .meta {
+        margin-top: 2rem;
+        font-size: 0.85rem;
+        opacity: 0.6;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div>
+        <h1>Hello from <span class="accent">Making Fun Board Games</span></h1>
+        <p>We make fun board games.</p>
+        <p>Site under construction.</p>
+        <p class="meta">Substrate v0 &mdash; deployed via GitHub Actions.</p>
+      </div>
+    </main>
+  </body>
+</html>

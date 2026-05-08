@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: lint static site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify deployable files exist
+        run: |
+          set -eu
+          test -s index.html
+          echo "index.html: $(wc -c < index.html) bytes"
+
+      - name: Install Node (for htmlhint)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Lint HTML with htmlhint
+        run: npx --yes htmlhint@1 "**/*.html"
